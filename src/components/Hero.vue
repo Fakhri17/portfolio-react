@@ -56,7 +56,7 @@ onUnmounted(() => {
         </div>
       </div>
       <div class="hero-copy hero-body reveal">
-        <p class="hero-description">I’m a full-stack developer based in Surabaya and a Computer Science graduate of Telkom University Surabaya. I’ve been building for the web since 2020, mostly with <strong>Craft CMS, Laravel, and Vue.js</strong>, from corporate websites and a medical webinar platform to a student ticketing system used by 2,000+ students.</p>
+        <p class="hero-description">I’m a full-stack developer based in Surabaya and a Computer Science graduate of Telkom University Surabaya. I’ve been building for the web since 2020, mostly with <strong>Craft CMS, Laravel, and Vue.js</strong>, from corporate websites, a medical webinar platform, and a Hospital Information System (SIMRS) to a student ticketing system used by 2,000+ students.</p>
         <div class="hero-actions"><a href="#projects" class="button button-primary">View projects <ArrowUpRight :size="17" /></a><a href="/resume-fakhri-alauddin.pdf" download="Resume - CV Fakhri Alauddin.pdf" class="button button-ghost"><Download :size="16" /> Download CV</a><a href="#contact" class="button button-ghost">Contact me</a></div>
       </div>
     </div>

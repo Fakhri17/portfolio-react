@@ -16,9 +16,10 @@ import { BookOpen, GraduationCap, Trophy, Users } from 'lucide-vue-next'
         </article>
         <article v-reveal="90" class="background-card">
           <div class="background-card-heading"><BookOpen :size="21" /><h3>Academic &amp; Research</h3></div>
-          <h4>Research &amp; community service</h4>
-          <p>Developed web applications for lecturer-led research projects, contributing to design, implementation, and testing.</p>
-          <p>Built websites for community service (Pengabdian kepada Masyarakat) projects with lecturers and fellow students, from requirements through testing.</p>
+          <h4>Research, community service &amp; coursework</h4>
+          <p>Developed 3+ web applications for lecturer-led research projects using Laravel and Filament, contributing to design, implementation, and testing.</p>
+          <p>Built websites using Laravel and Filament for community service (Pengabdian kepada Masyarakat) projects, including the Digital Business study program website at Telkom University Surabaya, working with lecturers and fellow students from requirements gathering through testing to meet the needs of partner organizations and communities.</p>
+          <p>Used Python for coursework on anomaly detection in Nginx access logs, including data visualization to identify unusual traffic patterns.</p>
         </article>
         <article v-reveal class="background-card">
           <div class="background-card-heading"><Trophy :size="21" /><h3>Achievements</h3></div>

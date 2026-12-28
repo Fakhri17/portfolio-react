@@ -3,10 +3,10 @@ import { ArrowUpRight } from 'lucide-vue-next'
 
 const featured = [
   { title: 'Student Service Center', type: 'Telkom University Surabaya', description: 'A ticketing and complaint management system for student service requests and academic inquiries, used by 2,000+ students.', image: '/ssc.png', tags: ['Laravel', 'Vue.js', 'MongoDB'], url: 'https://ssc.telu-sby.id/' },
-  { title: 'Meducine', type: 'Medical education platform', description: 'An online medical education platform for doctors. I worked on the webinar listing and detail pages, speaker pages, and a REST API.', image: '/meducine.png', tags: ['Craft CMS', 'PHP', 'Alpine.js'], url: 'https://meducine.id/' },
+  { title: 'Meducine', type: 'Medical education platform', description: 'An online medical education platform serving 38,000+ doctors with 18,000+ on-demand webinars and 1,200+ speakers. I worked on the webinar listing and detail pages, speaker pages, and a REST API.', image: '/meducine.png', tags: ['Craft CMS', 'PHP', 'Alpine.js'], url: 'https://meducine.id/' },
   { title: 'Petrokimia Gresik', type: 'Corporate website', description: 'The corporate website of Petrokimia Gresik. I developed the frontend and the Craft CMS backend.', image: '/petro.png', tags: ['Craft CMS', 'PHP'], url: 'https://petrokimia-gresik.com/' },
-  { title: 'SIMRS Multimedika', type: 'Hospital information system', description: 'I built the medicine management and patient modules using the Ministry of Health’s KFA data.', image: '/simrs.png', tags: ['Laravel', 'Filament', 'MySQL'], url: 'https://dokteremr.com/' },
-  { title: 'Bisnis Digital', type: 'Study program website', description: 'A study program website for prospective students.', image: '/db.png', tags: ['Filament PHP', 'Tailwind CSS'], url: 'https://bdb-sby.telkomuniversity.ac.id/' },
+  { title: 'DokterEMR', type: 'Hospital information system (SIMRS)', description: 'I built the medicine management and patient modules using the Ministry of Health’s KFA data. Adopted by 10+ healthcare facilities and 50+ doctors.', image: '/simrs.png', tags: ['Laravel', 'Filament', 'MySQL'], url: 'https://dokteremr.com/' },
+  { title: 'Bisnis Digital', type: 'Study program website', description: 'The Digital Business study program website at Telkom University Surabaya for prospective students.', image: '/db.png', tags: ['Laravel', 'Filament PHP', 'Tailwind CSS'], url: 'https://bdb-sby.telkomuniversity.ac.id/' },
   { title: 'Mihwan.id', type: 'Personal blog', description: 'A personal blog built on Craft CMS.', image: '/mihwan.png', tags: ['Craft CMS', 'PHP', 'Alpine.js'], url: 'https://mihwan.id' },
 ]
 const others = [
