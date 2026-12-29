@@ -1,11 +1,11 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import { ArrowUpRight, Download } from 'lucide-vue-next'
+import { ArrowDown, Code2, Download, Github, Linkedin, MapPin } from 'lucide-vue-next'
 
 const stats = [
-  { value: 6, suffix: '', label: 'Years of project experience' },
-  { value: 5, suffix: '+', label: 'Years building with Craft CMS' },
-  { value: 6, suffix: '+', label: 'Production systems delivered' },
+  { value: 6, suffix: '', label: 'Years of experience' },
+  { value: 5, suffix: '+', label: 'Years with Craft CMS' },
+  { value: 6, suffix: '+', label: 'Production systems' },
 ]
 
 const format = (value) => String(Math.round(value))
@@ -13,6 +13,15 @@ const shown = ref(stats.map((stat) => format(stat.value)))
 const statsEl = ref(null)
 let observer
 let frame
+
+function moveButton(event) {
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const button = event.currentTarget
+  const bounds = button.getBoundingClientRect()
+  const x = (event.clientX - bounds.left - bounds.width / 2) * .065
+  const y = (event.clientY - bounds.top - bounds.height / 2) * .12
+  button.style.translate = `${x}px ${y}px`
+}
 
 const countUp = () => {
   const duration = 1400
@@ -45,25 +54,40 @@ onUnmounted(() => {
 <template>
   <section id="home" class="hero-section">
     <div class="container hero-grid">
-      <div class="hero-copy hero-head reveal">
-        <div class="eyebrow"><span class="status-dot"></span><span>Open to full-time roles · Surabaya, Indonesia</span></div>
-        <h1>Fakhri<br /><span class="hero-surname">Alauddin</span></h1>
-        <p class="hero-role">Full-Stack Developer</p>
+      <div class="hero-copy reveal">
+        <div class="hero-meta">
+          <span><span class="status-dot"></span>Open to work</span>
+          <span><MapPin :size="15" /> Surabaya, Indonesia</span>
+        </div>
+        <h1>Fakhri <em>Alauddin</em></h1>
+        <p class="hero-role">Full Stack Developer</p>
+        <p class="hero-description">I build websites and web applications, from personal blogs and corporate sites to custom software for teams. I work across the entire project, from designing databases and interfaces to deployment and maintenance. My main tools are <strong>PHP, Laravel, Filament, Symfony, Vue.js, Craft CMS, and MySQL.</strong></p>
+        <div class="hero-actions">
+          <a href="#projects" class="button button-primary" @pointermove="moveButton" @pointerleave="$event.currentTarget.style.translate = ''">View my work <ArrowDown :size="17" /></a>
+          <a href="/resume-fakhri-alauddin.pdf" download="Fakhri Alauddin CV.pdf" class="button button-ghost"><Download :size="17" /> Download CV</a>
+          <div class="socials">
+            <a href="https://github.com/fakhri17" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github :size="21" /></a>
+            <a href="https://www.linkedin.com/in/fakhri-alauddin/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin :size="21" /></a>
+          </div>
+        </div>
       </div>
       <div class="hero-showcase reveal reveal-delay">
         <div class="portrait-frame">
-          <img class="hero-portrait" src="/fakhri.png" alt="Portrait of Fakhri Alauddin" width="1024" height="1024" fetchpriority="high" />
+          <img class="hero-portrait" src="/fakhri.webp" alt="Portrait of Fakhri Alauddin" width="920" height="1150" fetchpriority="high" />
         </div>
-      </div>
-      <div class="hero-copy hero-body reveal">
-        <p class="hero-description">I’m a full-stack developer based in Surabaya and a Computer Science graduate of Telkom University Surabaya. I’ve been building for the web since 2020, mostly with <strong>Craft CMS, Laravel, and Vue.js</strong>, from corporate websites, a medical webinar platform, and a Hospital Information System (SIMRS) to a student ticketing system used by 2,000+ students.</p>
-        <div class="hero-actions"><a href="#projects" class="button button-primary">View projects <ArrowUpRight :size="17" /></a><a href="/resume-fakhri-alauddin.pdf" download="Resume - CV Fakhri Alauddin.pdf" class="button button-ghost"><Download :size="16" /> Download CV</a><a href="#contact" class="button button-ghost">Contact me</a></div>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="stamp-ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0" /></defs>
+            <text><textPath href="#stamp-ring" textLength="276">FULL STACK DEVELOPER ✦ SINCE 2020 ✦ </textPath></text>
+          </svg>
+          <Code2 :size="40" :stroke-width="1.6" />
+        </div>
       </div>
     </div>
     <dl ref="statsEl" class="container hero-stats">
       <div v-for="(stat, index) in stats" :key="stat.label" class="hero-stat">
         <dt>{{ stat.label }}</dt>
-        <dd>{{ shown[index] }}{{ stat.suffix }}</dd>
+        <dd>{{ shown[index] }}<span>{{ stat.suffix }}</span></dd>
       </div>
     </dl>
   </section>

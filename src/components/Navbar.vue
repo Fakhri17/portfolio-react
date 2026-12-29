@@ -9,10 +9,11 @@ const activeHref = ref('')
 let sectionObserver
 const isDark = ref(document.documentElement.classList.contains('dark'))
 const links = [
+  { label: 'Home', href: '#home' },
   { label: 'Work', href: '#projects' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Milestones', href: '#milestones' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'About', href: '#milestones' },
 ]
 
 const onScroll = () => {
@@ -25,6 +26,7 @@ const applyTheme = (dark) => {
   document.documentElement.classList.toggle('dark', dark)
   document.documentElement.classList.toggle('light', !dark)
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#14241e' : '#f8f5ec'
 }
 const toggleTheme = () => {
   const nextTheme = !isDark.value
@@ -36,7 +38,13 @@ const toggleTheme = () => {
   }
 }
 const close = () => { isOpen.value = false }
-const onKeydown = (event) => { if (event.key === 'Escape') close() }
+const menuButton = ref(null)
+const onKeydown = (event) => {
+  if (event.key === 'Escape' && isOpen.value) {
+    close()
+    menuButton.value?.focus()
+  }
+}
 const desktopQuery = window.matchMedia('(min-width: 901px)')
 const onBreakpointChange = (event) => { if (event.matches) close() }
 
@@ -68,18 +76,18 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="nav-wrap" :class="{ 'is-scrolled': isScrolled }">
+  <header class="nav-wrap" :class="{ 'is-scrolled': isScrolled }" @focusout="!$event.currentTarget.contains($event.relatedTarget) && close()">
     <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#home" @click="close" aria-label="Fakhri Alauddin home"><span class="brand-mark">FA</span><span class="brand-name">Fakhri Alauddin</span></a>
+      <a class="brand" href="#home" @click="close" aria-label="Fakhri Alauddin home">FA<span>.</span></a>
       <div class="desktop-nav"><a v-for="link in links" :key="link.href" :href="link.href" class="nav-link" :class="{ 'is-active': activeHref === link.href }" :aria-current="activeHref === link.href ? 'location' : undefined">{{ link.label }}</a></div>
       <div class="nav-actions">
-        <button class="theme-toggle" type="button" :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'" :aria-pressed="isDark" @click="toggleTheme"><Sun v-if="isDark" :size="16" /><Moon v-else :size="16" /><span>{{ isDark ? 'Light' : 'Dark' }}</span></button>
-        <a class="nav-cta desktop-only" href="#contact">Let's talk <ArrowUpRight :size="15" /></a>
+        <button class="theme-toggle" type="button" :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'" :aria-pressed="isDark" @click="toggleTheme"><Sun v-if="isDark" :size="19" /><Moon v-else :size="19" /></button>
+        <a class="nav-cta" href="#contact" @click="close">Let’s talk <ArrowUpRight :size="16" /></a>
       </div>
-      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="mobile-navigation" :aria-expanded="isOpen" @click="isOpen = !isOpen"><X v-if="isOpen" :size="20" /><Menu v-else :size="20" /></button>
+      <button ref="menuButton" class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="mobile-navigation" :aria-expanded="isOpen" @click="isOpen = !isOpen"><X v-if="isOpen" :size="20" /><Menu v-else :size="20" /></button>
     </nav>
     <div class="scroll-progress" :style="{ transform: `scaleX(${progress})` }" aria-hidden="true"></div>
-    <Transition name="menu"><div v-if="isOpen" id="mobile-navigation" class="mobile-nav"><div class="container"><a v-for="link in links" :key="link.href" :href="link.href" class="mobile-link" :class="{ 'is-active': activeHref === link.href }" @click="close">{{ link.label }}</a><a href="#contact" class="mobile-link mobile-link-accent" @click="close">Let's talk <ArrowUpRight :size="16" /></a></div></div></Transition>
+    <Transition name="menu"><div v-if="isOpen" id="mobile-navigation" class="mobile-nav container"><a v-for="link in links" :key="link.href" :href="link.href" class="mobile-link" :class="{ 'is-active': activeHref === link.href }" @click="close">{{ link.label }}</a></div></Transition>
   </header>
   <Transition name="fade"><div v-if="isOpen" class="nav-backdrop" aria-hidden="true" @click="close"></div></Transition>
 </template>
